@@ -87,10 +87,6 @@ docker-security-audit/
 - Add severity filtering, report export, and CVSS-based sorting.
 - Add secure job queue, authentication, resource limits and retention controls before considering a hosted version.
 
-## Screenshots
-
-Add genuine screenshots of the Home, Scan and Results pages after verifying they do not expose sensitive data. Screenshots are not included yet.
-
 ## Application Screenshots
 
 ### Home Page
