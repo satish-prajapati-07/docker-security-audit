@@ -90,3 +90,14 @@ docker-security-audit/
 ## Screenshots
 
 Add genuine screenshots of the Home, Scan and Results pages after verifying they do not expose sensitive data. Screenshots are not included yet.
+
+## Application Screenshots
+
+### Home Page
+![Docker Security Audit Home Page](Home%20Page.png)
+
+### Scan Page
+![Docker Image Scanner](Scan%20Page.png)
+
+### Vulnerability Report
+![Docker Security Audit Results](Result%20Page.png)
