@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Docker Security Audit{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <p class="eyebrow">Container image security scanner</p>
+                <h1 class="hero-title">Docker Security Audit</h1>
+                <p class="hero-copy">
+                    Check Docker images for known security issues and review clear, prioritized risk insights in one place.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a class="btn btn-accent" href="{{ url_for('scan') }}">Start Scan</a>
+                    <a class="btn btn-outline-light" href="#workflow">How It Works</a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="terminal-panel">
+                    <div class="terminal-header">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <div class="terminal-line"><span class="prompt">&gt;</span> Image selected: nginx</div>
+                    <div class="terminal-line muted">Security check started...</div>
+                    <div class="terminal-line success">Risk score prepared</div>
+                    <div class="terminal-line warning">Report summary ready</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5" id="workflow">
+    <div class="section-heading">
+        <p class="eyebrow">Scan flow</p>
+        <h2>How the scanner works</h2>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <div class="feature-number">01</div>
+                <h3>Enter Image</h3>
+                <p>Type a Docker image name such as nginx, python:3.12-slim, or redis.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <div class="feature-number">02</div>
+                <h3>Analyze Image</h3>
+                <p>The scanner checks the selected image and organizes the findings by severity.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <div class="feature-number">03</div>
+                <h3>Show Results</h3>
+                <p>Review the risk score, severity counts, affected packages, versions, and fixes.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}Result | Docker Security Audit{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="container">
+        {% if error %}
+        <div class="alert alert-danger" role="alert">
+            {{ error }}
+        </div>
+        <a class="btn btn-accent" href="{{ url_for('scan') }}">Run New Scan</a>
+        {% else %}
+        {% set parsed = scan.parsed %}
+        {% set counts = parsed.severity_counts %}
+
+        <div class="result-header">
+            <div>
+                <p class="eyebrow">Scan result</p>
+                <h1>{{ scan.image_name }}</h1>
+                <p class="text-secondary-light">Scanned at {{ scan.created_at }}</p>
+            </div>
+            <a class="btn btn-outline-light" href="{{ url_for('scan') }}">Run Another Scan</a>
+        </div>
+
+        <div class="risk-panel mt-4">
+            <div>
+                <span class="risk-label">Overall risk</span>
+                <div class="risk-score">{{ parsed.risk_score }}<span>/100</span></div>
+            </div>
+            <div class="risk-details">
+                <span class="risk-category {{ parsed.risk_category|upper|severity_class }}">{{ parsed.risk_category }}</span>
+                <div class="progress risk-progress" role="progressbar" aria-label="Risk score" aria-valuenow="{{ parsed.risk_score }}" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar" style="width: {{ parsed.risk_score }}%"></div>
+                </div>
+                <p>{{ parsed.total_vulnerabilities }} vulnerabilities found</p>
+            </div>
+        </div>
+
+        <div class="row g-3 mt-4">
+            <div class="col-6 col-lg-3">
+                <div class="severity-stat severity-critical">
+                    <span>Critical</span>
+                    <strong>{{ counts.CRITICAL }}</strong>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="severity-stat severity-high">
+                    <span>High</span>
+                    <strong>{{ counts.HIGH }}</strong>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="severity-stat severity-medium">
+                    <span>Medium</span>
+                    <strong>{{ counts.MEDIUM }}</strong>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="severity-stat severity-low">
+                    <span>Low</span>
+                    <strong>{{ counts.LOW }}</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mt-5 mb-3">
+            <h2 class="mb-0">Security findings</h2>
+            <span class="result-count">{{ parsed.total_vulnerabilities }} total</span>
+        </div>
+
+        {% if parsed.vulnerabilities %}
+        <div class="vulnerability-grid">
+            {% for vuln in parsed.vulnerabilities %}
+            <article class="vulnerability-card">
+                <div class="card-topline">
+                    <span class="cve-id">{{ vuln.cve_id }}</span>
+                    <span class="severity-pill {{ vuln.severity|severity_class }}">{{ vuln.severity }}</span>
+                </div>
+
+                <div class="package-row">
+                    <div>
+                        <span>Package</span>
+                        <strong>{{ vuln.package_name }}</strong>
+                    </div>
+                    <div>
+                        <span>Target</span>
+                        <strong>{{ vuln.target }}</strong>
+                    </div>
+                </div>
+
+                <div class="version-grid">
+                    <div>
+                        <span>Installed</span>
+                        <strong>{{ vuln.installed_version }}</strong>
+                    </div>
+                    <div>
+                        <span>Fixed</span>
+                        <strong>{{ vuln.fixed_version }}</strong>
+                    </div>
+                </div>
+
+                <p class="description">{{ vuln.description }}</p>
+
+                {% if vuln.primary_url %}
+                <a class="reference-link" href="{{ vuln.primary_url }}" target="_blank" rel="noopener">Open reference</a>
+                {% endif %}
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <h2>No vulnerabilities found</h2>
+            <p>No known vulnerabilities were found for this image in the checked targets.</p>
+        </div>
+        {% endif %}
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
